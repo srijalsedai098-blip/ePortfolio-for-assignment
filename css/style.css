@@ -1,0 +1,188 @@
+/* Shared stylesheet for the portfolio pages */
+
+:root {
+  --text: #222222;
+  --muted: #555555;
+  --background: #fbfaf7;
+  --surface: #ffffff;
+  --border: #d8d5cc;
+  --accent: #0b5d4b;
+  --code-background: #f0eee8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--background);
+}
+
+a {
+  color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #c77700;
+  outline-offset: 2px;
+}
+
+/* Every main block shares the same centred column */
+.wrap {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Header and navigation ---------- */
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 3px solid var(--accent);
+  padding: 16px 0 10px;
+}
+
+.site-name {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 4px 0;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover {
+  border-bottom-color: var(--border);
+}
+
+.site-nav a[aria-current="page"] {
+  font-weight: 700;
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Content ---------- */
+
+main {
+  padding-top: 12px;
+  padding-bottom: 40px;
+}
+
+h1 {
+  font-size: 1.9rem;
+  line-height: 1.25;
+}
+
+h2 {
+  margin-top: 36px;
+  padding-bottom: 4px;
+  font-size: 1.3rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h3 {
+  margin-bottom: 4px;
+  font-size: 1.05rem;
+}
+
+code {
+  font-family: Consolas, Menlo, monospace;
+  font-size: 0.92em;
+  background: var(--code-background);
+  padding: 1px 4px;
+}
+
+pre {
+  overflow-x: auto; /* long lines scroll inside the box, not the page */
+  padding: 12px 14px;
+  background: var(--code-background);
+  border-left: 3px solid var(--accent);
+  line-height: 1.45;
+}
+
+pre code {
+  padding: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+th,
+td {
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--border);
+}
+
+.example {
+  margin: 16px 0;
+  padding: 4px 18px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.button {
+  display: inline-block;
+  padding: 7px 14px;
+  font: inherit;
+  color: #ffffff;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #084638;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.pager .next {
+  margin-left: auto;
+}
+
+.site-footer {
+  padding: 14px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Wide tables scroll sideways on small phones */
+.table-scroll {
+  overflow-x: auto;
+}

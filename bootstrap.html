@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap | Srijal Sedai</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-name">Srijal Sedai &middot; Web Development Portfolio</p>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack Development</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html" aria-current="page">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="projects.html">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+<h1>Bootstrap Framework</h1>
+<p>Bootstrap is a free front-end framework. It provides ready-made CSS classes, a responsive grid and JavaScript components, so common interfaces can be built quickly and behave consistently. This site uses Bootstrap 5.3.</p>
+
+<h2>Working example</h2>
+<div class="example">
+  <h3>Study group page</h3>
+  <p>Styled entirely with Bootstrap classes.</p>
+  <p><a class="button" href="examples/bootstrap-page.html">Open the example</a></p>
+  <p><strong>Try this:</strong> narrow the window and use the menu button, open the FAQ, then open the group rules.</p>
+</div>
+
+<h2>How it works</h2>
+<h3>The 12-column grid</h3>
+<pre><code>&lt;div class="row g-3"&gt;
+  &lt;div class="col-12 col-md-6 col-lg-4"&gt;
+    ...card...
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<div class="table-scroll">
+<table>
+  <thead><tr><th scope="col">Screen width</th><th scope="col">Class used</th><th scope="col">Result</th></tr></thead>
+  <tbody>
+    <tr><td>Below 768px</td><td><code>col-12</code></td><td>One card per row</td></tr>
+    <tr><td>768px and up</td><td><code>col-md-6</code></td><td>Two cards per row</td></tr>
+    <tr><td>992px and up</td><td><code>col-lg-4</code></td><td>Three cards per row</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The third card uses <code>col-md-12</code>, so on medium screens it fills the second row instead of leaving a gap.</p>
+
+<h3>Components driven by data attributes</h3>
+<pre><code>&lt;button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#rules"&gt;
+  Read the group rules
+&lt;/button&gt;</code></pre>
+<p><code>data-bs-toggle</code> says which component to use and <code>data-bs-target</code> says which element to open. I did not write any JavaScript for the navbar, accordion or modal.</p>
+
+<h3>Bootstrap or my own CSS?</h3>
+<p>Bootstrap saves time on forms, grids and pop-ups. Its drawbacks are extra file size and pages that can look alike. For a small site like this portfolio, plain CSS was enough.</p>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a href="css.html">&larr; CSS</a> <a class="next" href="javascript.html">JavaScript &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Srijal Sedai &middot; CET138 Full Stack Development</div>
+  </footer>
+</body>
+</html>

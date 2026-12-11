@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Stack Development | Srijal Sedai</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-name">Srijal Sedai &middot; Web Development Portfolio</p>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fullstack.html" aria-current="page">Full Stack Development</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="projects.html">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+<h1>What is full stack development?</h1>
+<p>Full stack development means building both the part of a web application that the user sees and the part that runs behind it. A full stack developer can follow a feature from a button on the screen, through the server, to the stored data and back again.</p>
+
+<h2>The layers</h2>
+<div class="table-scroll">
+<table>
+  <thead><tr><th scope="col">Layer</th><th scope="col">Job</th><th scope="col">Common tools</th><th scope="col">In my demo</th></tr></thead>
+  <tbody>
+    <tr><td>Front end</td><td>What runs in the browser: structure, style and behaviour</td><td>HTML, CSS, JavaScript, Bootstrap, React</td><td>The form and list</td></tr>
+    <tr><td>Back end</td><td>Receives requests, checks them and applies the rules</td><td>Node.js, Python, PHP, Java</td><td><code>addNote()</code> in JavaScript</td></tr>
+    <tr><td>Data</td><td>Keeps information after the page is closed</td><td>MySQL, PostgreSQL, MongoDB</td><td><code>localStorage</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p>Around these layers a developer also uses version control (Git), testing and a hosting service to put the application online.</p>
+
+<h2>How a request travels</h2>
+<p>In a deployed full stack application, saving a note would work like this:</p>
+<ol>
+  <li>The user fills in a form in the browser.</li>
+  <li>JavaScript sends the data to a server in an HTTP request.</li>
+  <li>The server checks the data.</li>
+  <li>If it is valid, the server stores it in a database.</li>
+  <li>The server replies, and the browser updates the page.</li>
+</ol>
+
+<h2>Working example: notes app</h2>
+<div class="example">
+  <p><strong>This is a simulation.</strong> It uses only HTML, CSS and JavaScript, so the "back end" is a JavaScript function and the "database" is your browser's storage.</p>
+  <form id="note-form" novalidate>
+    <label for="title">Title</label>
+    <input id="title" name="title" maxlength="30">
+    <label for="text">Note</label>
+    <textarea id="text" name="text" rows="3" maxlength="200"></textarea>
+    <div><button class="button" type="submit">Save note</button></div>
+  </form>
+  <p class="message" id="note-status" role="status"></p>
+  <ul class="item-list" id="note-list"></ul>
+  <h3>What just happened</h3>
+  <ol id="note-log">
+    <li>Save or delete a note to see each layer's step.</li>
+  </ol>
+</div>
+
+<h3>The checking step (from notes.js)</h3>
+<pre><code>if (!title || title.length &gt; 30) {
+  return { ok: false, message: "Title must be 1 to 30 characters." };
+}</code></pre>
+<h3>A security point</h3>
+<p>Checks that run in the browser help the user, but they can be changed or skipped with developer tools. A real application must repeat them on the server. The notes are also displayed with <code>textContent</code>, so typed HTML is shown as text and not run, which prevents cross-site scripting (XSS) here.</p>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a href="index.html">&larr; Home</a> <a class="next" href="html.html">HTML &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Srijal Sedai &middot; CET138 Full Stack Development</div>
+  </footer>
+  <script src="js/notes.js"></script>
+</body>
+</html>

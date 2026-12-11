@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS | Srijal Sedai</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-name">Srijal Sedai &middot; Web Development Portfolio</p>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack Development</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html" aria-current="page">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="projects.html">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+<h1>CSS</h1>
+<p>CSS (Cascading Style Sheets) controls how HTML looks: colour, spacing, fonts and layout. "Cascading" means that when several rules target the same element, the browser picks a winner using importance, specificity and source order.</p>
+
+<h2>Working example</h2>
+<div class="example">
+  <h3>Responsive café menu</h3>
+  <p>My own stylesheet, with no framework.</p>
+  <p><a class="button" href="examples/css-layout.html">Open the example</a></p>
+  <p><strong>Try this:</strong> narrow the window. The menu goes from three columns to two, then one.</p>
+</div>
+
+<h2>How it works</h2>
+<h3>Flexbox for the header</h3>
+<pre><code>.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* ...padding and colours... */
+}</code></pre>
+<p>Flexbox arranges items along one line. <code>space-between</code> pushes the title and links to opposite ends.</p>
+
+<h3>Grid for the menu</h3>
+<pre><code>.menu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}</code></pre>
+<p>Grid works in rows and columns. <code>1fr</code> is one share of the free space, so the three columns are equal.</p>
+
+<h3>Media queries</h3>
+<pre><code>@media (max-width: 760px) {
+  .menu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}</code></pre>
+<p>These rules only apply when the screen is 760px wide or less. A second query at 500px switches to one column.</p>
+
+<h3>Box model and positioning</h3>
+<p>Each box is made of content, padding, border and margin. I set <code>box-sizing: border-box</code> so padding and border are included in an element's width. The "Today" badge uses <code>position: absolute</code> inside a card with <code>position: relative</code>, which keeps it in that card's corner.</p>
+
+<h3>Specificity</h3>
+<div class="table-scroll">
+<table>
+  <thead><tr><th scope="col">Selector</th><th scope="col">Type</th><th scope="col">Strength</th></tr></thead>
+  <tbody>
+    <tr><td><code>h3</code></td><td>Element</td><td>Lowest of these</td></tr>
+    <tr><td><code>.card</code></td><td>Class</td><td>Beats element selectors</td></tr>
+    <tr><td><code>#menu</code></td><td>ID</td><td>Beats class selectors</td></tr>
+  </tbody>
+</table>
+</div>
+<p>I mostly style with classes so that rules stay easy to override.</p>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a href="html.html">&larr; HTML</a> <a class="next" href="bootstrap.html">Bootstrap &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Srijal Sedai &middot; CET138 Full Stack Development</div>
+  </footer>
+</body>
+</html>

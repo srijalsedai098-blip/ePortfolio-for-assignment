@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap example: Study group</title>
+  <link rel="stylesheet" href="../vendor/bootstrap.min.css">
+</head>
+<body>
+  <!-- No custom CSS: only Bootstrap classes are used -->
+  <nav class="navbar navbar-expand-md bg-dark" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">Study Group</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#sessions">Sessions</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="../bootstrap.html">Back to portfolio</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <h1>Weekly study sessions</h1>
+    <p class="lead">An example page. Resize the window to watch the grid and menu change.</p>
+
+    <h2 id="sessions" class="h4 mt-4">Sessions</h2>
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="card-title h5">Databases</h3>
+            <p class="card-text">Practise SQL queries together.</p>
+            <span class="badge text-bg-success">Monday</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="card-title h5">Web development</h3>
+            <p class="card-text">Build small pages and review code.</p>
+            <span class="badge text-bg-primary">Wednesday</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-12 col-lg-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="card-title h5">Algorithms</h3>
+            <p class="card-text">Work through problems on a whiteboard.</p>
+            <span class="badge text-bg-warning">Friday</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#rules">
+      Read the group rules
+    </button>
+
+    <h2 id="faq" class="h4 mt-4">FAQ</h2>
+    <div class="accordion" id="questions">
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#q1" aria-expanded="false" aria-controls="q1">Who can join?</button>
+        </h3>
+        <div id="q1" class="accordion-collapse collapse" data-bs-parent="#questions">
+          <div class="accordion-body">Any student on the course.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#q2" aria-expanded="false" aria-controls="q2">What should I bring?</button>
+        </h3>
+        <div id="q2" class="accordion-collapse collapse" data-bs-parent="#questions">
+          <div class="accordion-body">A laptop and any questions from the week.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="rules" tabindex="-1" aria-labelledby="rules-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="rules-title">Group rules</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">Arrive on time, help each other and do not copy assignments.</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../vendor/bootstrap.bundle.min.js"></script>
+</body>
+</html>

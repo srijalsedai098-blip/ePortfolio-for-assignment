@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Srijal Sedai</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-name">Srijal Sedai &middot; Web Development Portfolio</p>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack Development</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+<h1>Projects</h1>
+
+<h2>1. To-do list</h2>
+<p>Add, tick off and delete tasks. They are still there after you refresh the page.</p>
+<div class="example">
+  <form id="todo-form">
+    <label for="todo-input">New task</label>
+    <input id="todo-input" maxlength="80" autocomplete="off" required>
+    <div><button class="button" type="submit">Add task</button></div>
+  </form>
+  <ul class="item-list" id="todo-list"></ul>
+  <p id="todo-count" role="status"></p>
+</div>
+<p><strong>How it works:</strong> the tasks are an array of objects. Every change saves the array to <code>localStorage</code> as JSON and redraws the list.</p>
+<pre><code>function update() {
+  saveTodos();
+  render();
+}</code></pre>
+<p>I use <code>textContent</code> to show each task, so if someone types HTML it appears as plain text and is not run.</p>
+
+<h2>2. Notes app</h2>
+<p>A form, input checks and browser storage, organised into three layers. <a href="fullstack.html">Try it on the Full Stack page</a>.</p>
+
+<h2>3. This portfolio</h2>
+<p>A multi-page site written in HTML, CSS and JavaScript, with Bootstrap used for its own example. It has a layout that works on phones.</p>
+
+<h2>What I would like to learn next</h2>
+<ul>
+  <li>Build a real back end and database for the notes app.</li>
+  <li>Learn how to test a web application for common security problems.</li>
+  <li>Let users edit a task or note instead of only deleting it.</li>
+</ul>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a href="javascript.html">&larr; JavaScript</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Srijal Sedai &middot; CET138 Full Stack Development</div>
+  </footer>
+  <script src="js/todo.js"></script>
+</body>
+</html>

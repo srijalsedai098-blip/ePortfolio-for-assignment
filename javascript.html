@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript | Srijal Sedai</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-name">Srijal Sedai &middot; Web Development Portfolio</p>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack Development</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html" aria-current="page">JavaScript</a></li>
+          <li><a href="projects.html">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+<h1>JavaScript</h1>
+<p>JavaScript is the programming language of the browser. It reacts to what the user does, changes the page through the DOM (Document Object Model) and exchanges data with servers. With Node.js it can also run the back end.</p>
+
+<h2>Working example: grade calculator</h2>
+<div class="example">
+  <p>Coursework counts 40%, project 40% and exam 20%. These weights are made up for the demonstration.</p>
+  <form id="grade-form" novalidate>
+    <label for="coursework">Coursework mark</label>
+    <input id="coursework" name="coursework" type="number" min="0" max="100">
+    <label for="project">Project mark</label>
+    <input id="project" name="project" type="number" min="0" max="100">
+    <label for="exam">Exam mark</label>
+    <input id="exam" name="exam" type="number" min="0" max="100">
+    <div><button class="button" type="submit">Calculate</button></div>
+  </form>
+  <p class="message" id="grade-result" role="status"></p>
+</div>
+<p><strong>Try this:</strong> 65, 75 and 80 gives 72.0% (Distinction). Then leave a box empty or type 120.</p>
+
+<h2>How it works</h2>
+<h3>1. Listen for the event</h3>
+<pre><code>gradeForm.addEventListener("submit", (event) =&gt; {
+  event.preventDefault(); // stay on the page instead of reloading</code></pre>
+<h3>2. Validate the input</h3>
+<pre><code>if (text === "" || Number.isNaN(value) || value &lt; 0 || value &gt; 100) {</code></pre>
+<p>An empty string converts to <code>0</code>, so it needs its own check. Without it a blank box would be counted as a mark of zero.</p>
+
+<h3>3. Calculate with an array method</h3>
+<pre><code>const WEIGHTS = { coursework: 0.4, project: 0.4, exam: 0.2 };
+// ...
+function calculateTotal(marks) {
+  return Object.keys(WEIGHTS).reduce(
+    (total, key) =&gt; total + marks[key] * WEIGHTS[key],
+    0
+  );
+}</code></pre>
+<p><code>reduce</code> goes through the three keys and builds up one total.</p>
+
+<h3>4. Update the page</h3>
+<pre><code>gradeResult.textContent = `Overall: ${total.toFixed(1)}% (${getBand(total)})`;</code></pre>
+<p>A template literal builds the sentence and <code>textContent</code> puts it on the page. The total is rounded before the band is chosen, so the screen can never show 70.0% next to "Merit".</p>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a href="bootstrap.html">&larr; Bootstrap</a> <a class="next" href="projects.html">Projects &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Srijal Sedai &middot; CET138 Full Stack Development</div>
+  </footer>
+  <script src="js/grade.js"></script>
+</body>
+</html>

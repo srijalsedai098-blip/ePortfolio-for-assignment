@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML | Srijal Sedai</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="site-name">Srijal Sedai &middot; Web Development Portfolio</p>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack Development</a></li>
+          <li><a href="html.html" aria-current="page">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="projects.html">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+<h1>HTML</h1>
+<p>HTML (HyperText Markup Language) describes the structure and meaning of a page. Elements such as headings, lists, tables and forms tell the browser what each piece of content <em>is</em>. How it looks is left to CSS.</p>
+
+<h2>Working example</h2>
+<div class="example">
+  <h3>Workshop sign-up page</h3>
+  <p>Built with HTML only, so it shows the browser's default styling.</p>
+  <p><a class="button" href="examples/html-form.html">Open the example</a></p>
+  <p><strong>Try this:</strong> press <em>Register</em> with the form empty, then type an email without an <code>@</code>.</p>
+</div>
+
+<h2>What it demonstrates</h2>
+<h3>Semantic elements</h3>
+<p>The page is divided with <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code> and <code>footer</code> instead of using <code>div</code> for everything. This helps screen readers and makes the code easier to read.</p>
+
+<h3>Labels linked to inputs</h3>
+<pre><code>&lt;label for="email"&gt;Email&lt;/label&gt;&lt;br&gt;
+&lt;input type="email" id="email" required autocomplete="email"&gt;</code></pre>
+<p>The <code>for</code> value matches the input's <code>id</code>, so clicking the label focuses the box. <code>type="email"</code> and <code>required</code> give validation without any JavaScript.</p>
+<p>The text inputs have no <code>name</code> attribute on purpose. A GET form puts named values in the address bar, and this practice form should not do that with personal details. A real form would add <code>name</code> and send the data to a server with <code>POST</code>.</p>
+
+<h3>An accessible table</h3>
+<pre><code>&lt;caption&gt;Saturday sessions&lt;/caption&gt;
+&lt;thead&gt;
+  &lt;tr&gt;&lt;th scope="col"&gt;Time&lt;/th&gt;&lt;th scope="col"&gt;Topic&lt;/th&gt;&lt;/tr&gt;
+&lt;/thead&gt;</code></pre>
+<p><code>caption</code> names the table and <code>scope="col"</code> says each heading belongs to a column. Tables are for data like this timetable, not for page layout.</p>
+
+<h3>Links within a page</h3>
+<p>The links <code>#schedule</code> and <code>#signup</code> jump to the sections with those <code>id</code> values.</p>
+
+    <nav class="pager" aria-label="Previous and next page">
+      <a href="fullstack.html">&larr; Full Stack Development</a> <a class="next" href="css.html">CSS &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Srijal Sedai &middot; CET138 Full Stack Development</div>
+  </footer>
+</body>
+</html>
